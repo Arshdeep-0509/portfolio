@@ -1,8 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
 import { FaqSection } from "@/components/sections/shared/FaqSection";
 import { Lab } from "@/components/sections/shared/Lab";
-import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { ChipList } from "@/components/ui/Chip";
@@ -17,7 +14,6 @@ import { aboutContent } from "@/content/about";
 import { socialLinks } from "@/content/navigation";
 import { siteConfig } from "@/content/site";
 import { bookingHref, bookingIsExternal } from "@/lib/booking";
-import { isPlaceholder } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 import { pad2 } from "@/lib/utils";
 
@@ -27,21 +23,12 @@ export const metadata = buildMetadata({
   path: "/about",
 });
 
-const PLACEHOLDER_PORTRAIT = "/images/founder-placeholder.svg";
-
-/** "Download my CV" only appears once the file exists in /public (checked at build time). */
-function cvExists() {
-  return fs.existsSync(path.join(process.cwd(), "public", aboutContent.opening.cv.href));
-}
-
 /**
- * Why Polestride · the founder · Values · Toolbox · From the lab · Working rhythm · Questions.
+ * Why Polestride · the studio · Values · Toolbox · From the lab · Working rhythm · Questions.
  * Person JSON-LD comes from the site graph.
  */
 export default function AboutPage() {
   const { why, opening, values, toolbox, rhythm, faq } = aboutContent;
-  const { founder } = siteConfig;
-  const hasPhoto = !isPlaceholder(founder.photo);
   const availabilityLabel = opening.availability[siteConfig.availability];
 
   return (
@@ -69,76 +56,48 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="founder" tone="surface" aria-labelledby="founder-title">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="max-w-xl text-lg text-ink-muted">{opening.lead}</p>
-            <h2 id="founder-title" className="mt-8 text-h2 text-ink">
-              Arsh means <em>sky</em>. Deep means <em>lamp</em>.
-            </h2>
-            <p className="mt-3 label-text text-ink-muted">
-              <PlaceholderText text={opening.titleNote} />
-            </p>
-            <p className="mt-8 max-w-xl text-2xl leading-snug font-medium text-ink">
-              {opening.text}
-            </p>
-            <p className="mt-5 label-text text-ink-muted">
-              {founder.role} ·{" "}
-              <PlaceholderText
-                text={`${siteConfig.location.city}, ${siteConfig.location.countryName}`}
-              />
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button
-                href={bookingHref}
-                size="lg"
-                data-cta="about-hero"
-                {...(bookingIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {opening.cta.label}
-              </Button>
-              {cvExists() ? (
-                <Button
-                  href={opening.cv.href}
-                  variant="outline"
-                  size="lg"
-                  download
-                  prefetch={false}
-                >
-                  {opening.cv.label}
-                </Button>
-              ) : null}
-            </div>
-            {socialLinks.length > 0 ? (
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {socialLinks.map((social) => (
-                  <li key={social.key}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${social.label} (opens in a new tab)`}
-                      className="inline-flex size-11 items-center justify-center rounded-button border border-border text-ink hover:border-link"
-                    >
-                      <SocialIcon name={social.key} className="size-5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+      <Section id="studio" tone="surface" aria-labelledby="studio-title">
+        <div className="max-w-3xl">
+          <p className="text-lg text-ink-muted">{opening.lead}</p>
+          <h2 id="studio-title" className="mt-8 text-h2 text-ink">
+            {opening.title}
+          </h2>
+          <p className="mt-8 text-2xl leading-snug font-medium text-ink">{opening.text}</p>
+          <p className="mt-5 label-text text-ink-muted">
+            <PlaceholderText
+              text={`${siteConfig.location.city}, ${siteConfig.location.countryName}`}
+            />
+          </p>
+          <div className="mt-6">
+            <StatusDot status={siteConfig.availability} label={availabilityLabel} />
           </div>
-          <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-9">
-            <ArchFrame
-              src={hasPhoto ? founder.photo : PLACEHOLDER_PORTRAIT}
-              alt={hasPhoto ? opening.photoAlt : `Placeholder for ${founder.name}'s portrait`}
-              width={480}
-              height={600}
-              sizes="(min-width: 1024px) 384px, 90vw"
-              unoptimized={!hasPhoto}
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button
+              href={bookingHref}
+              size="lg"
+              data-cta="about-hero"
+              {...(bookingIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <StatusDot status={siteConfig.availability} label={availabilityLabel} />
-            </ArchFrame>
+              {opening.cta.label}
+            </Button>
           </div>
+          {socialLinks.length > 0 ? (
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {socialLinks.map((social) => (
+                <li key={social.key}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.label} (opens in a new tab)`}
+                    className="inline-flex size-11 items-center justify-center rounded-button border border-border text-ink hover:border-link"
+                  >
+                    <SocialIcon name={social.key} className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </Section>
 

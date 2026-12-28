@@ -9,8 +9,8 @@ import { siteConfig } from "@/content/site";
 
 export const aboutContent = {
   seo: {
-    title: "Meet a Full-Stack Developer Based in Bengaluru, India",
-    description: `${siteConfig.founder.name} is a full-stack developer in Bengaluru, India, and an AI and DevOps engineer who helps founders turn ideas into dependable products.`,
+    title: `About ${siteConfig.name} — Full-Stack, AI and DevOps Studio in Bengaluru, India`,
+    description: `${siteConfig.name} is a full-stack, AI and DevOps studio in Bengaluru, India that helps founders turn ideas into dependable products.`,
   },
 
   why: {
@@ -23,14 +23,10 @@ export const aboutContent = {
 
   opening: {
     label: "About",
-    title: "Arsh means sky. Deep means lamp.",
-    // Shown beside the headline until the owner confirms the reading of the name.
-    titleNote: "[CONFIRM NAME MEANING]",
-    text: "It's a fair description of the job: a steady light that keeps a product moving from first idea to first users.",
-    lead: `${siteConfig.name} was founded by ${siteConfig.founder.name} to build business automation that frees you to grow. Founders and growing companies get me in person across design, code and hosting — along with the true answer, even when it isn't the handy one.`,
+    title: "One studio for the whole build",
+    text: "Founders and growing companies get one accountable team across design, code and hosting — along with the true answer, even when it isn't the handy one.",
+    lead: `${siteConfig.name} builds business automation that frees you to grow.`,
     cta: { label: "Book a free call" },
-    cv: { label: "Download my CV", href: "/cv/arshdeep-singh.pdf" },
-    photoAlt: `${siteConfig.founder.name}, photographed for this page`,
     availability: {
       available: "Available for new projects",
       limited: "Limited availability",
@@ -41,11 +37,11 @@ export const aboutContent = {
   values: {
     id: "values",
     label: "Values",
-    title: "Five things I hold to",
+    title: "Five things we hold to",
     lines: [
       {
         word: "Ownership.",
-        text: "Your product gets treated like mine; if it breaks at launch, it's my problem too.",
+        text: "Your product gets treated like our own; if it breaks at launch, it's our problem too.",
       },
       {
         word: "Clarity.",
@@ -53,11 +49,11 @@ export const aboutContent = {
       },
       {
         word: "Pace with care.",
-        text: "Automated checks and careful review are what let me go quickly without skipping steps.",
+        text: "Automated checks and careful review are what let us go quickly without skipping steps.",
       },
       {
         word: "Honesty.",
-        text: "Dates I can keep, trade-offs out in the open and bad news shared early.",
+        text: "Dates we can keep, trade-offs out in the open and bad news shared early.",
       },
       {
         word: "The long view.",
@@ -69,8 +65,8 @@ export const aboutContent = {
   toolbox: {
     id: "toolbox",
     label: "Toolbox",
-    title: "Four kinds of skill, in one pair of hands",
-    emphasis: "one pair of hands",
+    title: "Four kinds of skill, under one roof",
+    emphasis: "one roof",
     pillars: [
       {
         icon: "Route",
@@ -122,12 +118,12 @@ export const aboutContent = {
   faq: {
     id: "faq",
     label: "Questions",
-    title: "Things people ask me",
-    emphasis: "ask me",
+    title: "Things people ask us",
+    emphasis: "ask us",
     items: [
       {
-        q: "Is it just you, or a team?",
-        a: "I do the central work myself — the architecture, the code and the reasoning behind both — and you always talk to me. If a job needs more hands or a niche skill, like illustration or another developer, I call on people I trust, and you're told in advance who they are and what they'll handle.",
+        q: "Who will I be working with?",
+        a: "The core work — the architecture, the code and the reasoning behind both — is done in-house, and you always have one direct point of contact. If a job needs more hands or a niche skill, like illustration or another developer, we bring in people we trust, and you're told in advance who they are and what they'll handle.",
       },
       {
         q: "Is it only startups?",
@@ -143,11 +139,11 @@ export const aboutContent = {
       },
       {
         q: "Is the first conversation free?",
-        a: "It is, and there's nothing to sign. We cover the idea, the audience and the timing, and a written scope with a price follows. If someone else would serve you better, I'll tell you — and point you to them where I can.",
+        a: "It is, and there's nothing to sign. We cover the idea, the audience and the timing, and a written scope with a price follows. If someone else would serve you better, we'll tell you — and point you to them where we can.",
       },
       {
         q: "Can you work across time zones?",
-        a: "My working day is IST, convenient for clients across India. With Europe, the Gulf, Australia or the Americas we fix a few shared hours for calls and keep the rest in writing on our project board.",
+        a: "Our working day is IST, convenient for clients across India. With Europe, the Gulf, Australia or the Americas we fix a few shared hours for calls and keep the rest in writing on our project board.",
       },
     ],
   },
